@@ -3,7 +3,8 @@
  * utility program for notifying i3
  * users when their battery drains
  * below a certain percentage,
- * utilising dunst, with i3 in mind.
+ * using `notify-send`. 
+ * (note, this will require something to display the notificiations, such as `dunst`)
  *
  * intentional use as background service
  * initated in the i3 config.
@@ -117,17 +118,11 @@ void send_message(std::string title, std::string message, bool urgent) {
 }
 
 void health_check() {
-    int dunst_exists =
-        system("which dunst > /dev/null");
     int notify_send_exists =
         system("which notify-send > /dev/null");
-    if (dunst_exists != 0) {
-        std::cerr << "command: `dunst` not found!\n";
-    }
+
     if (notify_send_exists != 0) {
         std::cerr << "command: `notify-send` not found!\n";
-    }
-    if (dunst_exists != 0 || notify_send_exists != 0) {
         exit(1);
     }
 }
